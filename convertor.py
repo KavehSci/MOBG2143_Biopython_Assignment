@@ -11,10 +11,10 @@ def fasta2genbank(file_name):
 
 	records = []
 	for seq_rec in seq_handle:
+		print("  " + seq_rec.id)
 		splitted_id = seq_rec.id.split("|")
 		seq_rec.id = splitted_id[3]
 		seq_rec.name = splitted_id[4][:16]
-		print(f"  {seq_rec.id} = {seq_rec.name}" )
 		records.append(seq_rec)
 
 	count = SeqIO.write(records, f"./output/{file_name}.gp", "genbank")
